@@ -11,41 +11,75 @@
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #070510;
+      background-color: #05030d;
       color: #f8fafc;
       overflow-x: hidden;
     }
     .neon-glow {
-      box-shadow: 0 0 35px rgba(139, 92, 246, 0.35), 0 0 70px rgba(59, 130, 246, 0.2);
+      box-shadow: 0 0 35px rgba(139, 92, 246, 0.45), 0 0 80px rgba(56, 189, 248, 0.25);
     }
     .logo-float {
-      animation: float 5s ease-in-out infinite;
+      animation: float 4.5s ease-in-out infinite;
     }
     @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
     }
-    .bg-grid {
-      background-size: 40px 40px;
-      background-image: 
-        linear-gradient(to right, rgba(139, 92, 246, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+    /* Hareketli Aurora Işık Dalgaları */
+    .orb-1 {
+      animation: drift1 12s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      animation: drift2 15s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      animation: drift3 10s ease-in-out infinite alternate;
+    }
+    @keyframes drift1 {
+      0% { transform: translate(-15%, -10%) scale(1); }
+      100% { transform: translate(15%, 10%) scale(1.2); }
+    }
+    @keyframes drift2 {
+      0% { transform: translate(10%, 10%) scale(1.1); }
+      100% { transform: translate(-20%, -15%) scale(0.95); }
+    }
+    @keyframes drift3 {
+      0% { transform: translate(0%, 20%) scale(0.9); }
+      100% { transform: translate(15%, -15%) scale(1.15); }
+    }
+    /* Dönen Neon Halka */
+    .spin-slow {
+      animation: spinSlow 10s linear infinite;
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    /* Cam Efekti Kartlar */
+    .glass-card {
+      background: rgba(14, 10, 31, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
   </style>
 </head>
-<body class="bg-grid min-h-screen flex flex-col justify-between selection:bg-violet-600 selection:text-white">
+<body class="min-h-screen flex flex-col relative selection:bg-violet-600 selection:text-white">
 
-  <!-- Arka Plan Işık Efektleri -->
-  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[650px] rounded-full bg-violet-700/20 blur-[130px]"></div>
-    <div class="absolute bottom-0 right-10 w-[450px] h-[450px] rounded-full bg-blue-600/15 blur-[120px]"></div>
+  <!-- Canlı İnteraktif Parçacık Canvas -->
+  <canvas id="bgCanvas" class="fixed inset-0 -z-10 pointer-events-none"></canvas>
+
+  <!-- Hareketli Aurora / Nebula Işık Katmanı -->
+  <div class="fixed inset-0 -z-20 overflow-hidden pointer-events-none">
+    <div class="orb-1 absolute -top-32 left-1/4 w-[600px] h-[600px] rounded-full bg-violet-700/25 blur-[130px]"></div>
+    <div class="orb-2 absolute bottom-0 right-1/4 w-[550px] h-[550px] rounded-full bg-sky-600/20 blur-[130px]"></div>
+    <div class="orb-3 absolute top-1/3 left-1/2 -translate-x-1/2 w-[450px] h-[450px] rounded-full bg-fuchsia-600/15 blur-[120px]"></div>
   </div>
 
   <!-- Üst Menü -->
-  <header class="w-full max-w-5xl mx-auto px-5 py-6 flex items-center justify-between gap-4">
+  <header class="w-full max-w-5xl mx-auto px-5 py-5 flex items-center justify-between gap-4 relative z-10">
     <a href="#" class="flex items-center gap-3 group shrink-0">
-      <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-[#0e0a1f] border border-violet-500/40 flex items-center justify-center shadow-lg shadow-violet-900/40 group-hover:border-blue-400 transition">
-        <svg class="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <div class="w-10 h-10 rounded-xl bg-[#0e0a1f]/90 border border-violet-500/40 flex items-center justify-center shadow-lg shadow-violet-900/40 group-hover:border-sky-400 transition">
+        <svg class="w-6 h-6" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="navGrad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#c084fc"/>
@@ -63,46 +97,6 @@
     </a>
 
     <a href="https://discord.gg/neveda" target="_blank" rel="noopener noreferrer"
-       class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-violet-600/20 hover:bg-violet-600/35 text-violet-200 border border-violet-500/40 transition flex items-center gap-2 shrink-0">
+       class="px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass-card hover:bg-violet-600/30 text-violet-200 border border-violet-500/40 transition flex items-center gap-2 shrink-0">
       <svg class="w-4 h-4 fill-current text-violet-300" viewBox="0 0 127.14 96.36">
-        <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.25,60,73.25,53s5-12.74,11.44-12.74S96.23,46,96.12,53,91.08,65.69,84.69,65.69Z"/>
-      </svg>
-      Discord'a Katıl
-    </a>
-  </header>
-
-  <!-- Ana İçerik (Hero) -->
-  <main class="w-full max-w-5xl mx-auto px-5 py-10 text-center flex flex-col items-center">
-    
-    <!-- Merkez Logo Kartı -->
-    <div class="logo-float relative mb-8">
-      <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-violet-600 via-fuchsia-500 to-sky-500 opacity-50 blur-xl"></div>
-      <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-[#0c081a] border border-violet-400/40 flex items-center justify-center neon-glow overflow-hidden">
-        <svg class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_0_15px_rgba(139,92,246,0.8)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="heroGrad" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#e879f9"/>
-              <stop offset="45%" stop-color="#8b5cf6"/>
-              <stop offset="100%" stop-color="#38bdf8"/>
-            </linearGradient>
-          </defs>
-          <polygon points="20,84 20,16 37,22 65,61 65,16 82,12 82,84 65,78 37,39 37,84" fill="url(#heroGrad)" stroke="#c4b5fd" stroke-width="1.8" stroke-linejoin="bevel"/>
-          <polyline points="20,34 31,40 20,52" stroke="#0c081a" stroke-width="2.5" fill="none"/>
-          <polyline points="82,42 70,49 82,60" stroke="#0c081a" stroke-width="2.5" fill="none"/>
-          <line x1="44" y1="36" x2="58" y2="56" stroke="#e0f2fe" stroke-width="1.5" stroke-opacity="0.6"/>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Durum Rozeti -->
-    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-300 mb-6">
-      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
-      <span>Topluluk Aktif • Sohbet, Oyun ve Etkinlikler</span>
-    </div>
-
-    <!-- Başlık ve Açıklama -->
-    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-5 leading-tight">
-      <span class="bg-gradient-to-r from-white via-violet-200 to-sky-300 bg-clip-text text-transparent">
-        Neveda
-      </span>
-      <span class="block
+        <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,
