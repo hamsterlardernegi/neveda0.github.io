@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neveda — Resmi Discord Topluluğu</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #070510;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .neon-glow {
+      box-shadow: 0 0 35px rgba(139, 92, 246, 0.35), 0 0 70px rgba(59, 130, 246, 0.2);
+    }
+    .logo-float {
+      animation: float 5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .bg-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(59, 130, 246, 0.06) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-grid min-h-screen flex flex-col justify-between selection:bg-violet-600 selection:text-white">
+
+  <!-- Arka Plan Işık Efektleri -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[650px] h-[650px] rounded-full bg-violet-700/20 blur-[130px]"></div>
+    <div class="absolute bottom-0 right-10 w-[450px] h-[450px] rounded-full bg-blue-600/15 blur-[120px]"></div>
+  </div>
+
+  <!-- Üst Menü -->
+  <header class="w-full max-w-6xl mx-auto px-6 py-6 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-3 group">
+      <div class="w-11 h-11 rounded-xl bg-[#0e0a1f] border border-violet-500/40 flex items-center justify-center shadow-lg shadow-violet-900/40 group-hover:border-blue-400 transition">
+        <!-- Neveda 'N' Kristal/Neon SVG Logosu -->
+        <svg class="w-7 h-7" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="navGrad" x1="15" y1="15" x2="85" y2="85" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#c084fc"/>
+              <stop offset="50%" stop-color="#7c3aed"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+          <path d="M22 82V18L36 24L66 64V18L80 14V82L66 76L36 36V82L22 82Z" fill="url(#navGrad)" stroke="#e0e7ff" stroke-width="2" stroke-linejoin="bevel"/>
+          <path d="M22 45L36 38M66 55L80 48M46 42L56 54" stroke="#070510" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="text-xl font-extrabold tracking-wide bg-gradient-to-r from-purple-300 via-violet-200 to-sky-300 bg-clip-text text-transparent">
+        NEVEDA
+      </span>
+    </a>
+
+    <a href="https://discord.gg/neveda" target="_blank" rel="noopener noreferrer"
+       class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-violet-600/20 hover:bg-violet-600/35 text-violet-200 border border-violet-500/40 transition flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+      Discord'a Katıl
+    </a>
+  </header>
+
+  <!-- Ana İçerik (Hero) -->
+  <main class="w-full max-w-4xl mx-auto px-6 py-12 text-center flex flex-col items-center">
+    
+    <!-- Merkez Logo Kartı -->
+    <div class="logo-float relative mb-8">
+      <div class="absolute -inset-2 rounded-3xl bg-gradient-to-tr from-violet-600 via-fuchsia-500 to-sky-500 opacity-50 blur-xl"></div>
+      <div class="relative w-32 h-32 sm:w-36 sm:h-36 rounded-3xl bg-[#0c081a] border border-violet-400/40 flex items-center justify-center neon-glow">
+        <svg class="w-20 h-20 sm:w-24 sm:h-24 drop-shadow-[0_0_15px_rgba(139,92,246,0.8)]" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="heroGrad" x1="10" y1="10" x2="90" y2="90" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e879f9"/>
+              <stop offset="45%" stop-color="#8b5cf6"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+          </defs>
+          <!-- Kristal Kaya Dokulu N Harfi -->
+          <polygon points="20,84 20,16 37,22 65,61 65,16 82,12 82,84 65,78 37,39 37,84" fill="url(#heroGrad)" stroke="#c4b5fd" stroke-width="1.8" stroke-linejoin="bevel"/>
+          <!-- Kaya/Kristal Çatlak Detayları -->
+          <polyline points="20,34 31,40 20,52" stroke="#0c081a" stroke-width="2.5" fill="none"/>
+          <polyline points="82,42 70,49 82,60" stroke="#0c081a" stroke-width="2.5" fill="none"/>
+          <line x1="44" y1="36" x2="58" y2="56" stroke="#e0f2fe" stroke-width="1.5" stroke-opacity="0.6"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Durum Rozeti -->
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs sm:text-sm text-slate-300 mb-6">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+      <span>Topluluk Aktif • Sohbet, Oyun ve Etkinlikler</span>
+    </div>
+
+    <!-- Başlık ve Açıklama -->
+    <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-5 leading-tight">
+      <span class="bg-gradient-to-r from-white via-violet-200 to-sky-300 bg-clip-text text-transparent">
+        Neveda
+      </span>
+      <span class="block text-2xl sm:text-4xl font-bold text-slate-300 mt-2">
+        Discord Topluluğuna Hoş Geldin
+      </span>
+    </h1>
+
+    <p class="max-w-xl text-slate-400 text-base sm:text-lg leading-relaxed mb-10">
+      Oyun arkadaşları bulabileceğin, sesli sohbet odalarında vakit geçirebileceğin ve özel etkinliklere katılabileceğin samimi topluluğumuza hemen katıl.
+    </p>
+
+    <!-- Ana Aksiyon Butonları -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 w-full max-w-md sm:max-w-none">
+      <a href="https://discord.gg/neveda" target="_blank" rel="noopener noreferrer"
+         class="w-full sm:w-auto px-8 py-4 rounded-2xl font-bold text-base sm:text-lg text-white bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 hover:from-violet-500 hover:to-blue-500 shadow-xl shadow-violet-700/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-3">
+        <!-- Discord İkonu -->
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+        </svg>
+        Neveda Sunucusuna Katıl
+      </a>
+
+      <!-- Davet Linki Kopyalama Kutusu -->
+      <button onclick="copyInvite()" id="copyBtn"
+              class="w-full sm:w-auto px-6 py-4 rounded-2xl font-medium text-sm sm:text-base bg-[#110c24] hover:bg-[#191233] text-slate-200 border border-violet-500/30 transition flex items-center justify-center gap-3">
+        <span class="text-violet-300 font-mono">discord.gg/neveda</span>
+        <span id="copyLabel" class="px-2.5 py-1 rounded-lg bg-violet-500/20 text-violet-200 text-xs font-semibold">
+          Kopyala
+        </span>
+      </button>
+    </div>
+
+    <!-- Özellik Kartları -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 w-full mt-16 text-left">
+      <div class="p-6 rounded-2xl bg-[#0e0a1f]/90 border border-violet-500/20 hover:border-violet-500/40 transition">
+        <div class="w-10 h-10 rounded-xl bg-violet-600/20 text-violet-400 flex items-center justify-center mb-4 font-bold text-lg">
+          🎮
+        </div>
+        <h3 class="font-bold text-white text-lg mb-1.5">Oyun & Takım Arkadaşı</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Farklı oyunlar için özel ses kanalları ve anında takım arkadaşı bulabileceğin aktif odalar.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-[#0e0a1f]/90 border border-blue-500/20 hover:border-blue-500/40 transition">
+        <div class="w-10 h-10 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center mb-4 font-bold text-lg">
+          💬
+        </div>
+        <h3 class="font-bold text-white text-lg mb-1.5">Aktif Sohbet Ortamı</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Günün her saatinde muhabbet edebileceğin, saygılı ve samimi bir topluluk atmosferi.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-[#0e0a1f]/90 border border-fuchsia-500/20 hover:border-fuchsia-500/40 transition">
+        <div class="w-10 h-10 rounded-xl bg-fuchsia-600/20 text-fuchsia-400 flex items-center justify-center mb-4 font-bold text-lg">
+          🎁
+        </div>
+        <h3 class="font-bold text-white text-lg mb-1.5">Etkinlik & Çekilişler</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Topluluk içi turnuvalar, film/müzik geceleri ve üyelere özel sürpriz etkinlikler.
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="w-full max-w-6xl mx-auto px-6 py-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+    <p>© 2026 Neveda Topluluğu. Tüm hakları saklıdır.</p>
+    <a href="https://discord.gg/neveda" target="_blank" rel="noopener noreferrer" class="text-violet-400 hover:text-violet-300 transition">
+      https://discord.gg/neveda
+    </a>
+  </footer>
+
+  <script>
+    function copyInvite() {
+      const link = "https://discord.gg/neveda";
+      navigator.clipboard.writeText(link).then(() => {
+        const label = document.getElementById("copyLabel");
+        label.textContent = "Kopyalandı!";
+        label.classList.remove("bg-violet-500
