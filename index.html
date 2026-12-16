@@ -157,4 +157,42 @@
         </p>
       </div>
 
-      <div class="p-6 rounded-2xl bg-[#
+      <div class="p-6 rounded-2xl bg-[#0e0a1f]/90 border border-fuchsia-500/20 hover:border-fuchsia-500/40 transition">
+        <div class="w-10 h-10 rounded-xl bg-fuchsia-600/20 text-fuchsia-400 flex items-center justify-center mb-4 font-bold text-lg">
+          🎁
+        </div>
+        <h3 class="font-bold text-white text-lg mb-1.5">Etkinlik & Çekilişler</h3>
+        <p class="text-sm text-slate-400 leading-relaxed">
+          Topluluk içi turnuvalar, film/müzik geceleri ve üyelere özel sürpriz etkinlikler.
+        </p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Alt Bilgi (Footer) -->
+  <footer class="w-full max-w-6xl mx-auto px-6 py-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+    <p>© 2026 Neveda Topluluğu. Tüm hakları saklıdır.</p>
+    <a href="https://discord.gg/neveda" target="_blank" rel="noopener noreferrer" class="text-violet-400 hover:text-violet-300 transition">
+      https://discord.gg/neveda
+    </a>
+  </footer>
+
+  <script>
+    function copyInvite() {
+      const link = "https://discord.gg/neveda";
+      navigator.clipboard.writeText(link).then(() => {
+        const label = document.getElementById("copyLabel");
+        label.textContent = "Kopyalandı!";
+        label.classList.remove("bg-violet-500/20", "text-violet-200");
+        label.classList.add("bg-emerald-500/20", "text-emerald-300");
+        setTimeout(() => {
+          label.textContent = "Kopyala";
+          label.classList.remove("bg-emerald-500/20", "text-emerald-300");
+          label.classList.add("bg-violet-500/20", "text-violet-200");
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
